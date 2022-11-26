@@ -1,0 +1,44 @@
+Welcome to the EfficientFrontier.jl wiki!
+
+Let $N$ be the number of assets, and $\mathbf{z}$ be the portfolio weights vector. Given the mean vector $\boldsymbol{\mu}\in\mathbb{R}^{N}$ and variance matrix $\mathbf{V}\in\mathbb{R}^{N\times N}$. **EfficientFrontier.jl** solves the following problem: 
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}-L\mathbf{z}^{\prime
+}\boldsymbol{\mu}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Gz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+Since $L$ is sort of trade-off coefficient between return (mean $\mu=\mathbf{z}^{\prime}\boldsymbol{\mu}$) and risk (variance $v=\mathbf{z}^{\prime}\mathbf{Vz}$):
+$$\frac{\mathrm{d}v}{\mathrm{d}\mu}=2L$$
+Varying $L$ from $+\infty$ to $0$, the entire Efficient Frontier is traced out.
+
+Given an optimal solution $\mathbf{z}$, let $\mathsf{D}$ and $\mathsf{U}$ be the subset of all asset indices $\mathsf{N}=\\{1,2,\cdots,N\\}$ where the weights lie on one of their downside and upside bounds, respectively. Then $\mathsf{D}=\\{i:z_{i}=d_{i},i\in\mathsf{N}\\}$ and $\mathsf{U}=\\{i:z_{i}=u_{i},i\in\mathsf{N}\\}$. Let $\mathsf{B}=\mathsf{D}\cup\mathsf{U}$ be the assets on the boundary, and
+$\mathsf{I}=\mathsf{N}\setminus\mathsf{B} =\\{i:d_{i} < z_{i} < u_{i},i\in\mathsf{N}\\}$ be all assets' indices where weights are not on bounds. For convenience, we indicate the assets in $\mathsf{D}$, $\mathsf{U}$, and $\mathsf{I}$ by `DN`, `UP` and `IN`, respectively.
+
+***
+
+_We calculate the __entire__ efficient frontier, not just a single frontier portfolio_. For an efficient portfolio (single point) with mean $\mu$ and variance $v$, the model is
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}\\
+s.t. & \mathbf{z}^{\prime}\boldsymbol{\mu}=\mu\\
+& \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{Gz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
+& \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
+\end{array}
+$$
+
+On each segment $v=a_{2}\mu^{2}+a_{1}\mu+a_{0}$, there is 
+
+$$L=a_{2}(\mu-\mu_{o})$$
+
+where $a_{2}>0$ and $\frac{\mathrm{d}v(\mu_{o})}{\mathrm{d}\mu}=0$. If $a_{2}=0$, there is a kink (a point at which the slope $\frac{\mathrm{d}v}{\mathrm{d}\mu}$ of the frontier is discontinuous) in the frontier.
+
+__Remark__: the frontier is on the $\mu-v$ space in $\mathbb{R}^{2}$. The weight of a portfolio, $\mathbf{z}$, is in $\mathbb{R}^{N}$. Even when $a_{2}=0$, such that the frontier segment is a singular point, the Critical Line in $\mathbb{R}^{N+M+1}$ is still a line! And the Efficient Critical Line segments has $0 \leq L_0 \leq L \leq L_1$, hence we see a kink in the frontier.
