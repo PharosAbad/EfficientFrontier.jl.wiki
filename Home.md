@@ -35,7 +35,7 @@ s.t. & \mathbf{z}^{\prime}\boldsymbol{\mu}=\mu\\
 \end{array}
 $$
 
-On each segment $v=a_{2}\mu^{2}+a_{1}\mu+a_{0}$, there is 
+Varying $\mu$ results in parabola segments in the $\mu-v$ plane. On each segment $v=a_{2}\mu^{2}+a_{1}\mu+a_{0}$, there is 
 
 $$L=a_{2}(\mu-\mu_{o})$$
 
