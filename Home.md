@@ -20,9 +20,11 @@ $\textcolor{blue}{ Varying\ L\ from\ +\infty\ to\ 0}$, the entire Efficient Fron
 Given an optimal solution $\mathbf{z}$, let $\mathsf{D}$ and $\mathsf{U}$ be the subset of all asset indices $\mathsf{N}=\\{1,2,\cdots,N\\}$ where the weights lie on one of their downside and upside bounds, respectively. Then $\mathsf{D}=\\{i\in\mathsf{N}:z_{i}=d_{i}\\}$ and $\mathsf{U}=\\{i\in\mathsf{N}:z_{i}=u_{i}\\}$. Let $\mathsf{B}=\mathsf{D}\cup\mathsf{U}$ be the assets on the boundary, and
 $\mathsf{I}=\mathsf{N}\setminus\mathsf{B} =\\{i\in\mathsf{N}:d_{i} < z_{i} < u_{i}\\}$ be all assets' indices where weights are not on bounds. For convenience, we indicate the assets in $\mathsf{D}$, $\mathsf{U}$, and $\mathsf{I}$ by `DN`, `UP` and `IN`, respectively.
 
+**Remark**: Noting that $\mathbf{Az}=\mathbf{b}$ does include $\mathbf{z}^{\prime}\mathbf{1}=1$ (and must be _the first equality constraint_), but NOT include $\mathbf{z}^{\prime}\boldsymbol{\mu}=\mu$. For $\mu=\mu_{o}+qL$ and $q\ge 0$, $\mu$ is determined by $L$.
+
 ***
 
-_We calculate the __entire__ efficient frontier, not just a single frontier portfolio_. For an efficient portfolio (single point) with mean $\mu$ and variance $v$, the model is
+_We calculate the __entire__ efficient frontier, not just a single frontier portfolio_. For an efficient portfolio (single point) with mean $\mu$ and variance $v$, the model is (move the term $\mathbf{z}^{\prime}\boldsymbol{\mu}$ from the objective function to the constrains)
 
 $$
 \begin{array}
