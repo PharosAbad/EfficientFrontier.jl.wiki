@@ -20,7 +20,7 @@ V = [1/100 1/80 1/100
 E = [109 / 100; 23 / 20; 119 / 100]
 ```
 
-# Test it out
+# Test it out: The Entire Efficient Frontier
 We first define the no short-sale model by
 
 ```Julia
@@ -44,7 +44,8 @@ aCL = EfficientFrontier.ECL(P)
  sCL{Float64}(Status[IN, DN, IN], 2, 0.13636363636363644, Event{Float64}[Event{Float64}(IN, DN, 2, 0.13636363636363644)], 0.0, Event{Float64}[Event{Float64}(IN, DN, 3, 0.0)], [1.0, 0.0], [-3.3333333333333286, 3.3333333333333286])
 ```
 
-and the corner portfolios
+# Corner Portfolios
+From the efficient frontier `aCL`, we can  compute the corner portfolios
 ```Julia
 aEF = eFrontier(aCL, P)
 ```
@@ -74,6 +75,17 @@ julia> aEF.Z
  1.0       0.0        0.0
 ```
 
+The corner portfolio: parabola segments $v=a_{2}\mu^{2}+a_{1}\mu+a_{0}$ in the $\mu-v$ plane  
+
+```
+julia> aEF.Ap
+4×3 Matrix{Float64}:
+ 32.8125   -77.3438   45.6133
+  2.93014   -6.38135   3.48423
+  3.0       -6.54      3.5743
+  3.0       -6.54      3.5743
+```
+
 Find an efficient portfolio at given expected rate of return
 
 ```Julia
@@ -87,6 +99,7 @@ z = ePortfolio(mu, aEF)
  0.005773672055425533
  0.4965357967667321
 ```
+
 
 # Scripts
 ```Julia
