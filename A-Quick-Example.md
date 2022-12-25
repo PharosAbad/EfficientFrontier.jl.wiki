@@ -75,6 +75,8 @@ julia> aEF.Z
  1.0       0.0        0.0
 ```
 
+## Parabola Segments (Frontiers)
+
 The corner portfolio: parabola segments $v=a_{2}\mu^{2}+a_{1}\mu+a_{0}$ in the $\mu-v$ plane  
 
 ```
@@ -100,6 +102,29 @@ z = ePortfolio(mu, aEF)
  0.4965357967667321
 ```
 
+## Tangent Point of Adjacent Frontier
+The 2nd corner portfolio is the tangent point of the 1st and 2nd segments of frontier on E-V plane
+
+```Julia
+# a₀+a₁x+a₂x²=b₀+b₁x+b₂x² ==> c₂x²+c₁x+c₀=0, c_{i}=a_{i}-b_{i}
+c2 = aEF.Ap[1,1] - aEF.Ap[2,1]
+c1 = aEF.Ap[1,2] - aEF.Ap[2,2]
+c0 = aEF.Ap[1,3] - aEF.Ap[2,3]
+#Δ=c₁²-4c₀c₂ == 0
+delta = c1^2 -4*c2*c0    #-1.8189894035458565e-12
+```
+
+Find the corner portfolio, say, the join point from adjacent parabolas
+```Julia
+mu = -c1/(2*c2)
+mu - aEF.mu[2]    #-7.327471962526033e-15
+```
+tangency checking
+
+```Julia
+#((dv)/(dx))=a₁+2a₂x
+aEF.Ap[1,2] + 2*aEF.Ap[1,1]*mu -(aEF.Ap[2,2] + 2*aEF.Ap[2,1]*mu)  #-1.509903313490213e-14
+```
 
 # Scripts
 ```Julia
