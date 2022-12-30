@@ -1,6 +1,6 @@
 # List of examples
 
-All these examples are available with the package, taking from https://github.com/PharosAbad/EfficientFrontier.jl/tree/main/src
+All these examples are available with the package, taking from https://github.com/PharosAbad/EfficientFrontier.jl/tree/main/examples
 
 ## Markowitz and Todd (2000)
 [Markowitz and Todd (2000, chapter 13, pp.337)](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/MarkowitzTodd2000.jl) has the model
