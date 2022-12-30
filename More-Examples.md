@@ -15,7 +15,7 @@ $$
 
 Here are the examples: compare CLA (via [CLA plugin](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) ) to Status-Segment Method
 - [no short-sale](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/frontier.jl)
-- [SP500](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/SP500.jl)
+- [SP500](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/SP500.jl): the [S\&P 500 data](https://gitlab.math.ethz.ch/maechler/CLA/-/raw/master/data/muS.sp500.rda) comes from R, `using RData` to import the data into Julia
 
 ## Markowitz and Todd (2000)
 [Markowitz and Todd (2000, chapter 13, pp.337)](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/MarkowitzTodd2000.jl) has the model
