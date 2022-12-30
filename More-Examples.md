@@ -79,7 +79,6 @@ V = [133.0 39.0 36.0 -17.0 -28.0 31.0 -5.0 -6.0 -34.0 -10.0 -46.0 -68.0 -52.0 -6
     -63.0 9.0 50.0 165.0 119.0 145.0 225.0 142.0 239.0 322.0 269.0 342.0 359.0 556.0]
 
 E = [0.1 0.7 0.8 2.3 2.2 1.9 5.6 5.6 7.2 1.3 7.2 -0.1 4.1 7.2] #最高期望收益有多个
-E = vec(E)
 P = Problem(E, V)
 
 aCLs = sCL(P)
@@ -87,6 +86,29 @@ cbCL!(aCLs, P; oneCL=false, K=2)
 sort!(aCLs, by=x -> x.L1, rev=true)
 display(aCLs)
 ```
+
+Play big (forget it, unless you have a latest CPU)
+
+```Julia
+E = [ 0.1 0.7 0.8 2.3 2.2 1.9 5.6 5.6 2.2 1.3 0.7 -0.1 4.1 7.2 ]
+A = [1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0
+    1.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0]
+b = [1.0; 0.25]
+G = [0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 1.0 1.0 1.0 1.0
+    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 1.0 1.0 1.0 1.0]
+G[1, :] = -G[1, :]
+g = [-0.3; 0.6]
+d = vec([-0.0 -0.0 -0.0 -0.0 -0.0 -0.0 -0.0 -0.0 -0.0 -0.0 -0.1 -0.1 -0.1 -0.1])
+u = vec([0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.1 0.1 0.1 0.3 0.3 0.3 0.3])
+
+Pb = Problem(E, V, u, d, G, g, A, b)
+aCLb = sCL(Pb)
+ts = @elapsed cbCL!(aCLb, Pb; oneCL=false, K=Pb.M)
+sort!(aCLb, by=x -> x.L1, rev=true)
+display(aCLb)
+println("Full search:  ", ts, "  seconds")    #500 seconds
+```
+
 
 ## Arbitrary Precision Arithmetic
 [Markowitz and Todd, 2000](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/MarkowitzTodd2000.jl) 
