@@ -47,6 +47,8 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
+Do NOT convert $\mathbf{Gz}\leq\mathbf{g}$ to equalities $\mathbf{Gz} +\mathbf{y} =\mathbf{g}$ by adding slack variables $\mathbf{y}\geq 0$. That may break our procedure.
+
 ## Critical Line Algorithm
 [an example](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/failCLA.jl) shows why the [Critical Line Algorithm (CLA)](https://books.google.ch/books?id=eJ8QUsgfZ8wC) fails
 
