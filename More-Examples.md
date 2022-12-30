@@ -107,6 +107,7 @@ ts = @elapsed cbCL!(aCLb, Pb; oneCL=false, K=Pb.M)
 sort!(aCLb, by=x -> x.L1, rev=true)
 display(aCLb)
 println("Full search:  ", ts, "  seconds")    #500 seconds
+#aCLb = EfficientFrontier.ECL(Pb)   #0.0005 seconds
 ```
 
 
