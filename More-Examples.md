@@ -13,8 +13,8 @@ s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 \end{array}
 $$
 
-Here are the examples: compare CLA (via [CLA plugin](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) ) to Status-Segment Method
-- [no short-sale](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/frontier.jl)
+Here are the examples: compare CLA (via [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) ) to Status-Segment Method
+- [no short-sale](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/frontier.jl): To run this example, download the [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) and save it to the same path.
 - [SP500](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/SP500.jl): the [S\&P 500 data](https://gitlab.math.ethz.ch/maechler/CLA/-/raw/master/data/muS.sp500.rda) comes from R, `using RData` to import the data into Julia
 
 ## Markowitz and Todd (2000)
@@ -56,9 +56,9 @@ Do NOT convert $\mathbf{Gz}\leq\mathbf{g}$ to equalities $\mathbf{Gz} +\mathbf{y
 
 # Advance Examples
 ## Plugins
-To use [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl) to find the Status of first CL, download the [Clarabel plugin](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/uClarabel.jl) first.
+To use [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl) to find the Status of first CL, download the [Clarabel plugin uClarabel.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/uClarabel.jl) first.
 
-[This working example](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/initClarabel.jl) also test Critical Line Algorithm (CLA), the [CLA plugin](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) is needed also.
+[This working example](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/initClarabel.jl) also test Critical Line Algorithm (CLA), the [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) is needed also.
 ## Combinatorial Search
 `cbCL!`: compute one or all (`oneCL=false`) the Critical Line Segments by enumerating (combinations of Status)
 
