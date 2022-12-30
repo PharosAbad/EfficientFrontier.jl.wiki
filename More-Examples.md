@@ -1,21 +1,6 @@
 # List of examples
 
-## No short-sale
-Solving the *no short-sale* problem:
-
-$$
-\begin{array}
-[c]{cl}
-\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}-L\mathbf{z}^{\prime
-}\boldsymbol{\mu}\\
-s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
-& \mathbf{z}\geq 0\in\mathbb{R}^{N}
-\end{array}
-$$
-
-Here are the examples: compare CLA (via [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) ) to Status-Segment Method
-- [no short-sale](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/frontier.jl): To run this example, download the [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) and save it to the same path.
-- [SP500](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/SP500.jl): the [S\&P 500 data](https://gitlab.math.ethz.ch/maechler/CLA/-/raw/master/data/muS.sp500.rda) comes from R, `using RData` to import the data into Julia
+All these examples are available with the package, taking from https://github.com/PharosAbad/EfficientFrontier.jl/tree/main/src
 
 ## Markowitz and Todd (2000)
 [Markowitz and Todd (2000, chapter 13, pp.337)](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/MarkowitzTodd2000.jl) has the model
@@ -33,6 +18,26 @@ $$
 
 the CLA in Markowitz and Todd (2000) assumes either one IN or one OUT (if and only if one asset changes state). Our code handles two or more IN and/or OUT (allow any number of changes concurrently).
 
+
+## No short-sale
+Solving the *no short-sale* problem:
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}-L\mathbf{z}^{\prime
+}\boldsymbol{\mu}\\
+s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
+& \mathbf{z}\geq 0\in\mathbb{R}^{N}
+\end{array}
+$$
+
+Here are the examples: compare CLA (via [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) ) to Status-Segment Method
+- [no short-sale](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/frontier.jl): To run this example, download the [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) and save it to the same path.
+- [SP500](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/SP500.jl): the [S\&P 500 data](https://gitlab.math.ethz.ch/maechler/CLA/-/raw/master/data/muS.sp500.rda) comes from R, `using RData` to import the data into Julia
+
+
+
 ## General Model
 general model with [lower and upper bounds, inequality constraints, and equality constraints](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/ungil.jl)
 
@@ -47,6 +52,8 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 \end{array}
 $$
 
+Noting that $\mathbf{Az}=\mathbf{b}$ does include $\mathbf{z}^{\prime}\mathbf{1}=1$, but NOT include $\mathbf{z}^{\prime}\boldsymbol{\mu}=\mu$.
+
 Do NOT convert $\mathbf{Gz}\leq\mathbf{g}$ to equalities $\mathbf{Gz} +\mathbf{y} =\mathbf{g}$ by adding slack variables $\mathbf{y}\geq 0$. That may break our procedure.
 
 ## Critical Line Algorithm
@@ -55,10 +62,9 @@ Do NOT convert $\mathbf{Gz}\leq\mathbf{g}$ to equalities $\mathbf{Gz} +\mathbf{y
 
 
 # Advance Examples
-## Plugins
-To use [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl) to find the Status of first CL, download the [Clarabel plugin uClarabel.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/uClarabel.jl) first.
 
-[This working example](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/initClarabel.jl) also test Critical Line Algorithm (CLA), the [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) is needed also.
+For advance users, or developers only!
+
 ## Combinatorial Search
 `cbCL!`: compute one or all (`oneCL=false`) the Critical Line Segments by enumerating (combinations of Status)
 
@@ -110,9 +116,25 @@ println("Full search:  ", ts, "  seconds")    #500 seconds
 #aCLb = EfficientFrontier.ECL(Pb)   #0.0005 seconds
 ```
 
+## One and All
+
+One CL may be found luckily, such as from a simplify model, a quick rule, or a combinatorial search. Then, `ECL!` will give us the _entire_ frontier. Let us use the `Pb` from the previous example
+
+```Julia
+#V = ...
+aCL1 = sCL(Pb)
+ts = @elapsed cbCL!(aCL1, Pb; K=5)
+println("search one CL:  ", ts, "  seconds")     #0.8 seconds
+nS = Settings(Pb)
+ECL!(aCL1, Pb; numSettings=nS, incL=true)    #increasing L
+ECL!(aCL1, Pb; numSettings=nS)    #decreasing L
+display(aCL1)
+
+```
+
 
 ## Arbitrary Precision Arithmetic
-[Markowitz and Todd, 2000](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/MarkowitzTodd2000.jl) 
+[Markowitz and Todd (2000)](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/MarkowitzTodd2000.jl) 
 ```
 E[4]=1.12,  but BigFloat("1.12")-E[4] is: -1.065814103640150278806686401367187500000000000000000000000000027635739376302223e-16
 now convert the raw data to BigFloat to improve precision (raw data to BigFloat, not raw data to Float64 then to BigFloat)
@@ -133,3 +155,9 @@ using BigFloat, the difference on L: -1.4508763172558666970649071129504671279474
 `BigFloat` can be tens (30 to 70), even more than 200 times slow.
 
 If precision is a problem, `Float64+equilibrate` is recommended. It is better (fast and stable) most of the time, but not always. (Due to the truncation of floating number,  e.g., `1/60*50-50/60 = 0`, but if scaled down the data by 10, `1/6*5-5/6 = 1.1102230246251565e-16`)
+
+
+## Plugins
+To use [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl) to find the Status of first CL, download the [Clarabel plugin uClarabel.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/uClarabel.jl) first.
+
+[This working example](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/initClarabel.jl) also test Critical Line Algorithm (CLA), the [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) is needed also.
