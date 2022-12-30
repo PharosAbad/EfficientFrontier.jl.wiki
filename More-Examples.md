@@ -18,7 +18,7 @@ Here are the examples: compare CLA (via [CLA plugin](https://github.com/PharosAb
 - [SP500](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/SP500.jl)
 
 ## Markowitz and Todd (2000)
-[Markowitz and Todd (2000)](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/MarkowitzTodd2000.jl) has the model
+[Markowitz and Todd (2000, chapter 13, pp.337)](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/MarkowitzTodd2000.jl) has the model
 
 $$
 \begin{array}
