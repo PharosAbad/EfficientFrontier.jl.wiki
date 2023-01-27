@@ -92,7 +92,7 @@ Find an efficient portfolio at given expected rate of return
 
 ```Julia
 mu = (aEF.mu[1]+aEF.mu[end])/2
-z = ePortfolio(mu, aEF)
+z = ePortfolio(aEF, mu)
 ```
 
 ```
@@ -137,5 +137,5 @@ aEF.Ap[1,2] + 2*aEF.Ap[1,1]*mu -(aEF.Ap[2,2] + 2*aEF.Ap[2,1]*mu)  #-1.5099033134
     aCL = EfficientFrontier.ECL(P)  #compute all Critical Lines
     aEF = eFrontier(aCL, P)     #compute the Efficient Frontier
     mu = (aEF.mu[1]+aEF.mu[end])/2  #mu at the middle of Efficient Frontier
-    z = ePortfolio(mu, aEF)     #weight of the efficient portfolio given mu
+    z = ePortfolio(aEF, mu)     #weight of the efficient portfolio given mu
 ```
