@@ -29,8 +29,8 @@ $$
 \begin{array}
 [c]{cl}
 \min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}\\
-s.t. & \mathbf{z}^{\prime}\boldsymbol{\mu}=\mu\\
-& \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{z}^{\prime}\boldsymbol{\mu}=\mu\\
 & \mathbf{Gz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
 & \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
 \end{array}
