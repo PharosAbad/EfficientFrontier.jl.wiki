@@ -5,7 +5,20 @@
 
 To find the entire efficient frontier, we first define a portfolio selection model, referred to as frontier model (`FP`) in this guide.
 
-# Define an FP model
+**Remark**: The relationship between [`FP(L)` and `FP(mu)`](https://github.com/PharosAbad/EfficientFrontier.jl/wiki#fpl-and-fpmu)
+
+$$
+\mathrm{FP}(\mathrm{mu}=\mu)=\mathrm{FP}(\mathrm{L}=a_{2}(\mu-\mu_{o}))
+$$
+
+and
+
+$$
+\mathrm{FP}(\mathrm{L}=L)=\mathrm{FP}(\mathrm{mu}=\frac{L}{a_{2}}+\mu_{o})
+$$
+
+
+# Define an `FP` model
 
 [A Quick Example](https://github.com/PharosAbad/EfficientFrontier.jl/wiki/A-Quick-Example)
 
@@ -106,18 +119,6 @@ $$
 
 Noting that $\mathbf{Az}=\mathbf{b}$ does include $\mathbf{z}^{\prime}\mathbf{1}=1$ (and must be _the first equality constraint_), but NOT include $\mathbf{z}^{\prime}\boldsymbol{\mu}=\mu$. For $\mu=\mu_{o}+qL$ and $q\ge 0$, $\mu$ is determined by $L$.
 
-
-**Remark**: The relationship between [`FP(L)` and `FP(mu)`](https://github.com/PharosAbad/EfficientFrontier.jl/wiki#fpl-and-fpmu)
-
-$$
-\mathrm{FP}(\mathrm{mu}=\mu)=\mathrm{FP}(\mathrm{L}=a_{2}(\mu-\mu_{o}))
-$$
-
-and
-
-$$
-\mathrm{FP}(\mathrm{L}=L)=\mathrm{FP}(\mathrm{mu}=\frac{L}{a_{2}}+\mu_{o})
-$$
 
 # Compute Efficient Frontier
 
