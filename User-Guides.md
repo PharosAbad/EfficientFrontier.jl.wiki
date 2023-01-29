@@ -8,6 +8,7 @@ To find the entire efficient frontier, we first define a portfolio selection mod
 # Define an FP model
 
 [A Quick Example](https://github.com/PharosAbad/EfficientFrontier.jl/wiki/A-Quick-Example)
+
 The simplest FP model is no-short-sale model, defined by
 
 ```Julia
@@ -25,7 +26,8 @@ s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 \end{array}
 $$
 
-* To add upper bounds
+## Downside and Upside Bounds
+To add upper bounds
 
 ```Julia
 P = Problem(E, V, u)
@@ -41,7 +43,7 @@ s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 \end{array}
 $$
 
-* If the lower bounds is not zero
+If the lower bounds is not zero
 
 
 ```Julia
@@ -58,7 +60,8 @@ s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 \end{array}
 $$
 
-* We now add inequalities constraints
+## Inequalities Constraints
+We now add inequalities constraints
 
 ```Julia
 P = Problem(E, V, u, d, G, g)
@@ -75,7 +78,9 @@ s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 \end{array}
 $$
 
-* And finally, add equality constrains if needed
+## Equality Constrains
+
+And finally, add equality constrains if needed
 
 
 ```Julia
@@ -94,3 +99,83 @@ s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 $$
 
 Noting that $\mathbf{Az}=\mathbf{b}$ does include $\mathbf{z}^{\prime}\mathbf{1}=1$ (and must be _the first equality constraint_), but NOT include $\mathbf{z}^{\prime}\boldsymbol{\mu}=\mu$. For $\mu=\mu_{o}+qL$ and $q\ge 0$, $\mu$ is determined by $L$.
+
+
+# Compute Efficient Frontier
+
+We first find out the Critical Lines, then compute all corner portfolios
+
+## Critical Lines
+
+`EfficientFrontier.ECL`  compute the Entire Efficient Frontier by Status-Segment Method
+
+```Julia
+aCL = EfficientFrontier.ECL(P)
+```
+The output `aCL` is a vector of the following structure
+
+```Julia
+struct sCL{T<:AbstractFloat}    #critical line segment
+    S::Vector{Status}   # (N+J)x1
+    K::Integer  #number of IN assets
+    L1::T #higher lambda
+    I1::Vector{Event{T}}   #go in/out events at L1
+    L0::T #lower lambda
+    I0::Vector{Event{T}}   #go in/out events at L0
+    alpha::Vector{T}  # K x 1
+    beta::Vector{T}   # K x 1
+end
+```
+
+`EfficientFrontier.ECL`  allows user supplied `init::Function` to identify the status of the initial critical line
+
+```Julia
+aCL = ECL(PS::Problem; init::Function=SimplexCL!; numSettings = Settings(PS), settings=SettingsQP(PS), settingsLP=SettingsLP(PS))
+```
+go see [`initClarabel.jl`](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/initClarabel.jl) for more information.
+
+## Corner Portfolios
+
+Given the Critical Lines, `eFrontier` compute the Efficient Frontier by reordering the Corner Portfolios
+
+```Julia
+aEF = eFrontier(aCL, P)
+```
+
+Corner portfolios are stored in a vector of the following structure
+
+```Julia
+struct sEF    #Efficient Frontier       Float64 is OK
+      Ap::Matrix{Float64}     # v=a₂μ²+a₁μ+a₀, each row [a₂ a₁ a₀]
+      mu::Vector{Float64}     #higher mean
+      sgm::Vector{Float64}    #higher sigma
+      Z::Matrix{Float64}      #weights, each corner portfolio in one row
+      ic::Vector{Int64}       #id of related critical line
+end
+```
+
+
+
+Corner portfolios are the endpoints of efficient segment of critical lines and the LVEP (Lowest Variance Efficient Portfolio). The LVEP, also called GMVP (Global Minimum Variance Portfolio) may not be an endpoint of efficient segment of critical lines.
+
+
+
+# Efficient Portfolios
+
+The goal of portfolio optimization is to find an efficient portfolio to invest. Given corner portfolios `aEF`, and chose your desired expected portfolio return `mu`
+
+```Julia
+ z = ePortfolio(aEF, mu)     #weight of the efficient portfolio given mu
+```
+gives you the portfolio weights.
+
+The above steps can do in one-step (`P -> z`, not `P -> Critical Lines -> Corner Portfolios -> z`)
+```Julia
+ z = ePortfolio(P, mu)     #weight of the efficient portfolio given mu
+```
+
+# As a QP Solver
+
+If your quadratic programming model happens to be our `FP` model in any form, you can solve your QP by our [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl). We will provide you the fastest speed, and the best accuracy. Cause we are the first one analytical solver ever, we do not suffer [problems of one kind or another](https://github.com/PharosAbad/LightenQP.jl/wiki/Speed-and-Accuracy#summary) as numerical solvers do
+
+
