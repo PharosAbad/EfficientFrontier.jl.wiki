@@ -1,6 +1,6 @@
 Welcome to the EfficientFrontier.jl wiki!
 
-Let $N$ be the number of assets, and $\mathbf{z}$ be the portfolio weights vector. Given the mean vector $\boldsymbol{\mu}\in\mathbb{R}^{N}$ and variance matrix $\mathbf{V}\in\mathbb{R}^{N\times N}$. **EfficientFrontier.jl** solves the following problem: 
+Let $N$ be the number of assets, and $\mathbf{z}$ be the portfolio weights vector. Given the mean vector $\boldsymbol{\mu}\in\mathbb{R}^{N}$ and variance matrix $\mathbf{V}\in\mathbb{R}^{N\times N}$. **EfficientFrontier.jl** solves the following problem: `FP(L)`
 
 $$
 \begin{array}
@@ -23,7 +23,7 @@ $\mathsf{I}=\mathsf{N}\setminus\mathsf{B} =\\{i\in\mathsf{N}:d_{i} < z_{i} < u_{
 
 ***
 
-_We calculate the __entire__ efficient frontier, not just a single frontier portfolio_. For an efficient portfolio (single point) with mean $\mu$ and variance $v$, the model is (move the term $\mathbf{z}^{\prime}\boldsymbol{\mu}$ from the objective function to the constrains)
+_We calculate the __entire__ efficient frontier, not just a single frontier portfolio_. For an efficient portfolio (single point) with mean $\mu$ and variance $v$, the model is (move the term $\mathbf{z}^{\prime}\boldsymbol{\mu}$ from the objective function to the constrains) `FP(mu)`
 
 $$
 \begin{array}
@@ -42,4 +42,19 @@ $$L=a_{2}(\mu-\mu_{o})$$
 
 where $a_{2} \geq 0$ and $\frac{\mathrm{d}v(\mu_{o})}{\mathrm{d}\mu}=0$. As $a_{1}=-2a_{2}\mu_{o}$ , if $a_{2}=0$, then $a_{1}=0$, the current segment of efficient frontier has only one point. There is a kink (a point at which the slope $\frac{\mathrm{d}v}{\mathrm{d}\mu}$ of the frontier is discontinuous) in the frontier.
 
+
+
 __Remark__: the frontier is on the $\mu-v$ space in $\mathbb{R}^{2}$. The weight of a portfolio, $\mathbf{z}$, is in $\mathbb{R}^{N}$. Even when $a_{2}=0$, such that the frontier segment is a singular point, the Critical Line in $\mathbb{R}^{N+M+1}$ is still a line! And the Efficient Critical Line segments usually have $0 \leq L_0 < L < L_1$, hence we see a kink ( $2L_1 = \frac{\mathrm{d}v(\mu^{+})}{\mathrm{d}\mu} > \frac{\mathrm{d}v(\mu^{-})}{\mathrm{d}\mu}=2L_0$ ) in the frontier. There is a single-valued function $\mathbf{z}=f(\mu)$, not $\mathbf{z}=f(L)$, due to kinks.
+
+
+The relationship between `FP(L)` and `FP(mu)`
+
+$$
+\mathrm{FP}(\mathrm{mu}=\mu)=\mathrm{FP}(\mathrm{L}=a_{2}(\mu-\mu_{o}))
+$$
+
+and
+
+$$
+\mathrm{FP}(\mathrm{L}=L)=\mathrm{FP}(\mathrm{mu}=\frac{L}{a_{2}}+\mu_{o})
+$$
