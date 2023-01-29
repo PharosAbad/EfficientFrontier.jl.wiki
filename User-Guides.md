@@ -213,8 +213,7 @@ end
 ```
 
 
-
-Corner portfolios are the endpoints of efficient segment of critical lines and the LVEP (Lowest Variance Efficient Portfolio). The LVEP, also called GMVP (Global Minimum Variance Portfolio) may not be an endpoint of efficient segment of critical lines.
+Corner portfolios are the endpoints of parabola segments of efficient frontier in the mean-variance plane. Equivalently, corner portfolios are the endpoints of efficient segment of critical lines and the LVEP (Lowest Variance Efficient Portfolio). The LVEP, also called GMVP (Global Minimum Variance Portfolio) may not be an endpoint of efficient segment of critical lines.
 
 
 
