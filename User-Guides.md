@@ -83,6 +83,7 @@ s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 \end{array}
 $$
 
+Do NOT convert $\mathbf{Gz}\leq\mathbf{g}$ to equalities $\mathbf{Gz} +\mathbf{y} =\mathbf{g}$ by adding slack variables $\mathbf{y}\geq 0$. That may break our procedure.
 ## Equality Constrains
 
 And finally, add equality constrains if needed
