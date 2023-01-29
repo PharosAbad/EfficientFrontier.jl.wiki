@@ -142,13 +142,13 @@ Problem(E, V;
 
 which defines the $\mathrm{FP}_0$ model, a no short-sale model. `equilibrate=true` will scale the data to improve precision. Note the `E::T`, which means that the type of `E` will determine the type of `Problem`. For example, if `E` is a `Vector{BigFloat}`, all other arguments will be converted to corresponding types of `BigFloat`.
 
-Using keyword arguments, we can define any `FP` model. For example, to define an `FP` model without inequality constraints $\mathbf{Gz}\leq\mathbf{g}$, and leave `u` and `d` to take default values
+Using keyword arguments, we can define any `FP` model. For example, to define an `FP` model without inequality constraints 
 
 ```Julia
 Problem(E, V; A=A, b=b)
 ```
 
-defines
+the unspecified terms,  `u`, `d`, `G` and `g` will take default values. Hence, we have defined
 
 $$
 \begin{array}
