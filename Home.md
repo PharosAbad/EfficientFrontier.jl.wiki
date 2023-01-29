@@ -21,7 +21,7 @@ $\mathsf{I}=\mathsf{N}\setminus\mathsf{B} =\\{i\in\mathsf{N}:d_{i} < z_{i} < u_{
 
 **Remark**: Noting that $\mathbf{Az}=\mathbf{b}$ does include $\mathbf{z}^{\prime}\mathbf{1}=1$ (and must be _the first equality constraint_), but NOT include $\mathbf{z}^{\prime}\boldsymbol{\mu}=\mu$. For $\mu=\mu_{o}+qL$ and $q\ge 0$, $\mu$ is determined by $L$.
 
-***
+# `FP(L)` and `FP(mu)`
 
 _We calculate the __entire__ efficient frontier, not just a single frontier portfolio_. For an efficient portfolio (single point) with mean $\mu$ and variance $v$, the model is (move the term $\mathbf{z}^{\prime}\boldsymbol{\mu}$ from the objective function to the constrains) `FP(mu)`
 
