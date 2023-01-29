@@ -60,6 +60,11 @@ s.t. & \mathbf{z}^{\prime}\mathbf{1}=1\\
 \end{array}
 $$
 
+**Remark**: An upside bound of $\infty$ means no upper bound
+* we reset any $d=\infty$ or $d=-\infty$ downside bounds to $d=-1$
+* we reset the elements where $u < d$  to $u = d$, to make sure $\boldsymbol{u}\geq\boldsymbol{d}$ 
+* we reset the elements where $u < 0$  to $u = 0$, to make sure $\boldsymbol{u}\geq 0$ 
+
 ## Inequalities Constraints
 We now add inequalities constraints
 
