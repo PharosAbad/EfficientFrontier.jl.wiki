@@ -5,8 +5,7 @@ Let $N$ be the number of assets, and $\mathbf{z}$ be the portfolio weights vecto
 $$
 \begin{array}
 [c]{cl}
-\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}-L\mathbf{z}^{\prime
-}\boldsymbol{\mu}\\
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}-L\mathbf{z}^{\prime}\boldsymbol{\mu}\\
 s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
 & \mathbf{Gz}\leq\mathbf{g}\in\mathbb{R}^{J}\\
 & \boldsymbol{d}\leq\mathbf{z}\leq\boldsymbol{u}\in\mathbb{R}^{N}
