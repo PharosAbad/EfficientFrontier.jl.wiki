@@ -28,7 +28,7 @@ The simplest FP model is no-short-sale model, defined by
 P = Problem(E, V)
 ```
 
-which computes
+which computes $\mathrm{FP}_0$
 
 $$
 \begin{array}
@@ -45,7 +45,7 @@ To add upper bounds
 ```Julia
 P = Problem(E, V, u)
 ```
-defines the following `FP` model
+defines the following $\mathrm{FP}_1$ model
 
 $$
 \begin{array}
@@ -62,7 +62,7 @@ If the lower bounds is not zero
 ```Julia
 P = Problem(E, V, u, d)
 ```
-defines
+defines $\mathrm{FP}_2$
 
 $$
 \begin{array}
@@ -84,7 +84,7 @@ We now add inequalities constraints
 ```Julia
 P = Problem(E, V, u, d, G, g)
 ```
-defines
+defines $\mathrm{FP}_4$
 
 $$
 \begin{array}
@@ -105,7 +105,7 @@ And finally, add equality constrains if needed
 ```Julia
 P = Problem(E, V, u, d, G, g, A, b)
 ```
-defines
+defines the full `FP` model
 
 $$
 \begin{array}
@@ -119,6 +119,45 @@ $$
 
 Noting that $\mathbf{Az}=\mathbf{b}$ does include $\mathbf{z}^{\prime}\mathbf{1}=1$ (and must be _the first equality constraint_), but NOT include $\mathbf{z}^{\prime}\boldsymbol{\mu}=\mu$. For $\mu=\mu_{o}+qL$ and $q\ge 0$, $\mu$ is determined by $L$.
 
+## General `FP` model
+
+To define a general `FP` model
+
+```Julia
+Problem(E::T, V; u, d, G, g, A, b, equilibrate) where T
+```
+
+the default values are
+
+```Julia
+Problem(E, V;
+    u=fill(Inf, length(E)),
+    d=zeros(length(E)),
+    G=ones(0, length(E)),
+    g=ones(0),
+    A=ones(1, length(E)),
+    b=ones(1),
+    equilibrate=false)
+```
+
+which defines the $\mathrm{FP}_0$ model, a no short-sale model. `equilibrate=true` will scale the data to improve precision. Note the `E::T`, which means that the type of `E` will determine the type of `Problem`. For example, if `E` is a `Vector{BigFloat}`, all other arguments will be converted to corresponding types of `BigFloat`.
+
+Using keyword arguments, we can define any `FP` model. For example, to define an `FP` model without inequality constraints $\mathbf{Gz}\leq\mathbf{g}$, and leave `u` and `d` to take default values
+
+```Julia
+Problem(E, V; A=A, b=b)
+```
+
+defines
+
+$$
+\begin{array}
+[c]{cl}
+\min & \frac{1}{2}\mathbf{z}^{\prime}\mathbf{Vz}-L\mathbf{z}^{\prime}\boldsymbol{\mu}\\
+s.t. & \mathbf{Az}=\mathbf{b}\in\mathbb{R}^{M}\\
+& \mathbf{z}\geq 0\in\mathbb{R}^{N}
+\end{array}
+$$
 
 # Compute Efficient Frontier
 
@@ -195,6 +234,6 @@ The above steps can do in one-step (`P -> z`, not `P -> Critical Lines -> Corner
 
 # As a QP Solver
 
-If your quadratic programming model happens to be our `FP` model in any form, you can solve your QP by our [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl). We will provide you the fastest speed, and the best accuracy. Cause we are the first one analytical solver ever, we do not suffer [problems of one kind or another](https://github.com/PharosAbad/LightenQP.jl/wiki/Speed-and-Accuracy#summary) as numerical solvers do
+If your quadratic programming model happens to be our `FP` model in any form, you can solve your QP by our [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl). We will provide you the fastest speed, and the best accuracy. Cause we are the first analytical solver ever (maybe, the only one in town), we do not suffer [problems of one kind or another](https://github.com/PharosAbad/LightenQP.jl/wiki/Speed-and-Accuracy#summary) as numerical solvers do.
 
 
