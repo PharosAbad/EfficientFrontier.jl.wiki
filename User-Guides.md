@@ -233,6 +233,12 @@ The above steps can do in one-step (`P -> z`, not `P -> Critical Lines -> Corner
 
 # As a QP Solver
 
-If your quadratic programming model happens to be our `FP` model in any form, you can solve your QP by our [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl). We will provide you the fastest speed, and the best accuracy. Cause we are the first analytical solver ever (maybe, the only one in town), we do not suffer [problems of one kind or another](https://github.com/PharosAbad/LightenQP.jl/wiki/Speed-and-Accuracy#summary) as numerical solvers do.
+If your quadratic programming model happens to be our `FP` model in any form, you can solve your QP by our [EfficientFrontier.jl](https://github.com/PharosAbad/EfficientFrontier.jl). 
+
+```Julia
+ z = ePortfolio(P; L=L0)     #weight of the efficient portfolio given L=L0
+```
+
+We will provide you the fastest speed, and the best accuracy. Cause we are the first analytical solver ever (maybe, the only one in town), we do not suffer [problems of one kind or another](https://github.com/PharosAbad/LightenQP.jl/wiki/Speed-and-Accuracy#summary) as numerical solvers do.
 
 
