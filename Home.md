@@ -59,4 +59,4 @@ $$
 \mathrm{FP}(\mathrm{L}=L)=\mathrm{FP}(\mathrm{mu}=\frac{L}{a_{2}}+\mu_{o})
 $$
 
-**EfficientFrontier.jl** using analytical solutions, hence provides the same results. However, when using numerical solvers, such as [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl), OOQP or its pure Julia implementation [LightenQP](https://github.com/PharosAbad/LightenQP.jl), and [OSQP](https://osqp.org/), `L` versions do have faster speed, better numerical stability and accuracy.
+**EfficientFrontier.jl** using analytical solutions, hence provides the same results. However, when using numerical solvers, such as [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl), OOQP or its pure Julia implementation [LightenQP](https://github.com/PharosAbad/LightenQP.jl), and [OSQP](https://osqp.org/), `L` versions do have [faster speed, better numerical stability and accuracy](https://github.com/PharosAbad/LightenQP.jl/wiki/Speed-and-Accuracy), due to fewer constrains.
