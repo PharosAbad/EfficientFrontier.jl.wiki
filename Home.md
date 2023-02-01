@@ -47,7 +47,7 @@ where $a_{2} \geq 0$ and $\frac{\mathrm{d}v(\mu_{o})}{\mathrm{d}\mu}=0$. As $a_{
 __Remark__: the frontier is on the $\mu-v$ space in $\mathbb{R}^{2}$. The weight of a portfolio, $\mathbf{z}$, is in $\mathbb{R}^{N}$. Even when $a_{2}=0$, such that the frontier segment is a singular point, the Critical Line in $\mathbb{R}^{N+M+1}$ is still a line! And the Efficient Critical Line segments usually have $0 \leq L_0 < L < L_1$, hence we see a kink ( $2L_1 = \frac{\mathrm{d}v(\mu^{+})}{\mathrm{d}\mu} > \frac{\mathrm{d}v(\mu^{-})}{\mathrm{d}\mu}=2L_0$ ) in the frontier. There is a single-valued function $\mathbf{z}=f(\mu)$, not $\mathbf{z}=f(L)$, due to kinks.
 
 
-The relationship between `FP(L)` and `FP(mu)`
+The relationship between `L` version `FP(L)` and `mu` version `FP(mu)`
 
 $$
 \mathrm{FP}(\mathrm{mu}=\mu)=\mathrm{FP}(\mathrm{L}=a_{2}(\mu-\mu_{o}))
@@ -58,3 +58,5 @@ and
 $$
 \mathrm{FP}(\mathrm{L}=L)=\mathrm{FP}(\mathrm{mu}=\frac{L}{a_{2}}+\mu_{o})
 $$
+
+**EfficientFrontier.jl** using analytical solutions, hence provides the same results. However, when using numerical solvers, such as [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl), OOQP or its pure Julia implementation [LightenQP](https://github.com/PharosAbad/LightenQP.jl), and [OSQP](https://osqp.org/), `L` versions do have faster speed, better numerical stability and accuracy.
