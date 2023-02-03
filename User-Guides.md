@@ -237,6 +237,8 @@ If your quadratic programming model happens to be our `FP` model in any form, yo
 
 ```Julia
  z = ePortfolio(P; L=L0)     #weight of the efficient portfolio given L=L0>=0
+#or
+z = ePortfolio(P, mu)
 ```
 
 We will provide you the fastest speed, and the best accuracy. Cause we are the first analytical solver ever (maybe, the only one in town), we do not suffer [problems of one kind or another](https://github.com/PharosAbad/LightenQP.jl/wiki/Speed-and-Accuracy#summary) as numerical solvers do.
