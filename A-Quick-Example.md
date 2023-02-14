@@ -75,10 +75,8 @@ julia> aEF.Z
  1.0       0.0        0.0
 ```
 
-Remark: it is a pity that the Julia's Computer Algebra System (CAS) is still clumsy.  Using CAS, you will find the exact result is
-```
-julia> aEF.Z
-4×3 Matrix{Float64}:
+Remark: it is a pity that the Julia's Computer Algebra System (CAS) is still clumsy.  Using CAS, you will find the analytical result is
+```Julia
  0.0    0.0      1.0
  0.0    6/91     85/96
  6/11   0.0      5/11
