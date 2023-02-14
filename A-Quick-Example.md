@@ -75,6 +75,17 @@ julia> aEF.Z
  1.0       0.0        0.0
 ```
 
+Remark: it is a pity that the Julia's Computer Algebra System (CAS) is still clumsy.  Using CAS, you will find the exact result is
+```
+julia> aEF.Z
+4×3 Matrix{Float64}:
+ 0.0    0.0      1.0
+ 0.0    6/91     85/96
+ 6/11   0.0      5/11
+ 1.0    0.0      0.0
+```
+
+
 ## Parabola Segments (Frontiers)
 
 The corner portfolio: parabola segments $v=a_{2}\mu^{2}+a_{1}\mu+a_{0}$ in the $\mu-v$ plane  
