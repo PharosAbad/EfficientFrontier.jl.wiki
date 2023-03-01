@@ -14,6 +14,8 @@ $$
 with the data
 
 ```Julia
+using EfficientFrontier
+
 V = [1/100 1/80 1/100
      1/80 1/16 1/40
      1/100 1/40 1/25]
@@ -24,7 +26,6 @@ E = [109 / 100; 23 / 20; 119 / 100]
 We first define the no short-sale model by
 
 ```Julia
-using EfficientFrontier
 P = Problem(E, V)
 ```
 the model is stored in the `Problem` structure
@@ -147,4 +148,31 @@ aEF.Ap[1,2] + 2*aEF.Ap[1,1]*mu -(aEF.Ap[2,2] + 2*aEF.Ap[2,1]*mu)  #-1.5099033134
     aEF = eFrontier(aCL, P)     #compute the Efficient Frontier
     mu = (aEF.mu[1]+aEF.mu[end])/2  #mu at the middle of Efficient Frontier
     z = ePortfolio(aEF, mu)     #weight of the efficient portfolio given mu
+```
+
+
+
+# One-step: Find an Efficient Portfolio
+To find a single efficient frontier portfolio (using `EfficientFrontier` as an analytical solver for quadratic program)
+
+```Julia
+    P = Problem(E, V)
+    mu = (E[2]+E[3])/2
+    z = ePortfolio(P, mu)
+```
+compute the efficient portfolio given expected return at `mu=1.17`
+```
+3-element Vector{Float64}:
+ 0.1824480369515394
+ 0.043879907621241665
+ 0.7736720554272218
+```
+
+the `z = ePortfolio(P::Problem, mu)` is equivalent to
+
+```Julia
+    aCL = EfficientFrontier.ECL(P)
+    aEF = eFrontier(aCL, P)
+    z = ePortfolio(aEF, mu)
+    #display(ePortfolio(P, mu)- ePortfolio(aEF, mu)) #0
 ```
