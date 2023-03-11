@@ -14,7 +14,7 @@ $$
 
 Since $L$ is sort of trade-off coefficient between return (mean $\mu=\mathbf{z}^{\prime}\boldsymbol{\mu}$) and risk (variance $v=\mathbf{z}^{\prime}\mathbf{Vz}$):
 $$\frac{\mathrm{d}v}{\mathrm{d}\mu}=2L$$
-${ Varying\ L\ from\ +\infty\ to\ 0}$, the entire Efficient Frontier is traced out.
+${\textcolor{blue}{ Varying\ L\ from\ +\infty\ to\ 0}}$, the entire Efficient Frontier is traced out.
 
 Given an optimal solution $\mathbf{z}$, let $\mathsf{D}$ and $\mathsf{U}$ be the subset of all asset indices $\mathsf{N}=\\{1,2,\cdots,N\\}$ where the weights lie on one of their downside and upside bounds, respectively. Then $\mathsf{D}=\\{i\in\mathsf{N}:z_{i}=d_{i}\\}$ and $\mathsf{U}=\\{i\in\mathsf{N}:z_{i}=u_{i}\\}$. Let $\mathsf{B}=\mathsf{D}\cup\mathsf{U}$ be the assets on the boundary, and
 $\mathsf{I}=\mathsf{N}\setminus\mathsf{B} =\\{i\in\mathsf{N}:d_{i} < z_{i} < u_{i}\\}$ be all assets' indices where weights are not on bounds. For convenience, we indicate the assets in $\mathsf{D}$, $\mathsf{U}$, and $\mathsf{I}$ by `DN`, `UP` and `IN`, respectively.
