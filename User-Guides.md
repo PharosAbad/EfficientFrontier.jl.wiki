@@ -190,7 +190,7 @@ end
 ```Julia
 aCL = ECL(PS::Problem; init::Function=SimplexCL!; numSettings = Settings(PS), settings=SettingsQP(PS), settingsLP=SettingsLP(PS))
 ```
-go see [`initClarabel.jl`](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/initClarabel.jl) for more information.
+go see [`initCL.jl`](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/initCL.jl) for more information.
 
 ## Corner Portfolios
 
