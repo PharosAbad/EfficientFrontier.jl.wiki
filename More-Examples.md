@@ -144,6 +144,8 @@ If precision is a problem, `Float64+equilibrate` is recommended. It is better (f
 
 
 ## Plugins
-To use [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl) to find the Status of first CL, download the [Clarabel plugin uClarabel.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/uClarabel.jl) first.
+to find the Status of first CL (the default Simplex method is the best: Faster speed and better accuracy), you can try
+* [Clarabel plugin uClarabel.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/uClarabel.jl): using [Clarabel](https://github.com/oxfordcontrol/Clarabel.jl), an interior point numerical solver
+* [ASQP plugin ASQP.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/ASQP.jl): an inertia-controlling active-set solver
 
 [This working example](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/initCL.jl) also test Critical Line Algorithm (CLA), the [CLA plugin Markowitz.jl](https://github.com/PharosAbad/EfficientFrontier.jl/blob/main/examples/Markowitz.jl) is needed also.
