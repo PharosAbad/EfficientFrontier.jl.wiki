@@ -147,7 +147,7 @@ aEF.Ap[1,2] + 2*aEF.Ap[1,1]*mu -(aEF.Ap[2,2] + 2*aEF.Ap[2,1]*mu)  #-1.5099033134
     aCL = EfficientFrontier.ECL(P)  #compute all Critical Lines
     aEF = eFrontier(aCL, P)     #compute the Efficient Frontier
     mu = (aEF.mu[1]+aEF.mu[end])/2  #mu at the middle of Efficient Frontier
-    z = ePortfolio(aEF, mu)     #weight of the efficient portfolio given mu
+    z = ePortfolio(mu, aEF)     #weight of the efficient portfolio given mu
 ```
 
 
@@ -158,7 +158,7 @@ To find a single efficient frontier portfolio (using `EfficientFrontier` as an a
 ```Julia
     P = Problem(E, V)
     mu = (E[2]+E[3])/2
-    z = ePortfolio(P, mu)
+    z = ePortfolio(mu, P)
 ```
 compute the efficient portfolio given expected return at `mu=1.17`
 ```
@@ -168,11 +168,11 @@ compute the efficient portfolio given expected return at `mu=1.17`
  0.7736720554272218
 ```
 
-the `z = ePortfolio(P::Problem, mu)` is equivalent to
+the `z = ePortfolio(mu, P::Problem)` is equivalent to
 
 ```Julia
     aCL = EfficientFrontier.ECL(P)
     aEF = eFrontier(aCL, P)
-    z = ePortfolio(aEF, mu)
-    #display(ePortfolio(P, mu)- ePortfolio(aEF, mu)) #0
+    z = ePortfolio(mu, aEF)
+    #display(ePortfolio(mu, P)- ePortfolio(mu, aEF)) #0
 ```
