@@ -102,7 +102,7 @@ Find an efficient portfolio at given expected rate of return
 
 ```Julia
 mu = (aEF.mu[1]+aEF.mu[end])/2
-z = ePortfolio(aEF, mu)
+z = ePortfolio(mu, aEF)  #ePortfolio(aEF, mu)
 ```
 
 ```
